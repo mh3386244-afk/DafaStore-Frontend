@@ -1,0 +1,59 @@
+<footer class="bg-dark text-white">
+  <div class="container py-4">
+
+    <div class="row gy-4">
+
+      <div class="col-md-4">
+        <h5>Dafa Store</h5>
+        <p class="text-secondary">
+          Manage your products easily and efficiently.
+        </p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Contact Us</h5>
+
+        <p class="mb-1">
+          <a href="tel:01094046209" class="text-white text-decoration-none">
+            📞 01094046209
+          </a>
+        </p>
+
+        <p class="mb-0">
+          <a href="mailto:mh3386233@gmail.com" class="text-white text-decoration-none">
+            ✉️ mh3386233@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <div class="col-md-4 text-md-end">
+        <h5>Quick Links</h5>
+
+        <a routerLink="/Home" class="text-white text-decoration-none me-3">
+          Home
+        </a>
+
+        <a routerLink="/Products" class="text-white text-decoration-none me-3">
+          Products
+        </a>
+
+        @if (auth.isAdmin()) {
+          <a routerLink="/Addproduct" class="text-white text-decoration-none">
+            Add Product
+          </a>
+        }
+
+      </div>
+
+    </div>
+
+    <hr class="my-3">
+
+    <div class="text-center">
+      <p class="mb-0 text-secondary">
+        © 2026 Dafa Store. All Rights Reserved.
+      </p>
+    </div>
+
+  </div>
+</footer>

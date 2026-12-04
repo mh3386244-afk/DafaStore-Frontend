@@ -1,0 +1,20 @@
+.navbar {
+  background-color: #111111 !important;
+  border-bottom: 1px solid #292929;
+}
+
+.navbar .nav-link {
+  color: #bdbdbd;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.navbar .nav-link:hover {
+  color: #ff4545;
+}
+
+.navbar .nav-link.active {
+  color: #ffffff;
+  background-color: #ff4545;
+  border-radius: 8px;
+}

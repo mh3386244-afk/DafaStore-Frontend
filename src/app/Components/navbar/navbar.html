@@ -1,0 +1,125 @@
+<nav class="navbar navbar-expand-lg navbar-sky sticky-top" data-bs-theme="dark">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold" routerLink="/Home">
+      Dafa<span class="brand-accent text-danger">Store</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <ul class="navbar-nav ms-auto me-lg-2 mb-2 mb-lg-0 gap-lg-1">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/Home"
+            routerLinkActive="active-link fw-bold">
+            Home
+          </a>
+        </li>
+
+        <!-- Products -->
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/Products"
+            routerLinkActive="active-link fw-bold">
+            Products
+          </a>
+        </li>
+
+        <!-- Guest -->
+        @if (!auth.isAuthenticated()) {
+
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 rounded"
+              routerLink="/Login"
+              routerLinkActive="active-link fw-bold">
+              Login
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 rounded"
+              routerLink="/Register"
+              routerLinkActive="active-link fw-bold">
+              Register
+            </a>
+          </li>
+
+        }
+
+        <!-- Customer -->
+        @if (auth.isCustomer()) {
+
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 rounded"
+              routerLink="/Cart"
+              routerLinkActive="active-link fw-bold">
+
+              Cart
+
+              @if (cart.count() > 0) {
+                <span class="badge rounded-pill bg-danger ms-1">
+                  {{ cart.count() }}
+                </span>
+              }
+
+            </a>
+          </li>
+
+        }
+
+        <!-- Admin -->
+        @if (auth.isAdmin()) {
+
+          <li class="nav-item">
+            <a
+              class="nav-link px-3 rounded"
+              routerLink="/Addproduct"
+              routerLinkActive="active-link fw-bold">
+              Add Product
+            </a>
+          </li>
+
+        }
+
+        <!-- Logout -->
+        @if (auth.isAuthenticated()) {
+
+          <li class="nav-item">
+            <button
+              class="nav-link px-3 rounded btn btn-link"
+              type="button"
+              (click)="logout()">
+              Logout
+            </button>
+          </li>
+
+        }
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>

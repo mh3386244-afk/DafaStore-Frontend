@@ -1,0 +1,29 @@
+<div class="home container-fluid vh-100 d-flex flex-column justify-content-center align-items-start px-5" style="padding-left: 100px !important;">
+
+    <h3 class="hero-eyebrow text-uppercase fw-bold mb-3" style="letter-spacing: 2px; font-size: 0.9rem;">
+        DEFINE YOUR STYLE
+    </h3>
+
+    <h1 class="text-white display-3 fw-bold lh-1 mb-4">
+        Wear Your Style, <br>Own Your Comfort.
+    </h1>
+
+    <p class="text-light fs-5 mb-4" style="max-width: 700px;">
+        Discover your perfect winter look with DafaStore. Explore our collection of hoodies, jackets, and cozy essentials designed to keep you warm and stylish.
+    </p>
+
+    <div class="d-flex gap-3">
+
+        <a routerLink="/Products" class="btn btn-danger btn-browse px-4 py-2 fw-semibold">
+            Shop Now
+        </a>
+
+        @if (auth.isAdmin()) {
+            <a routerLink="/Addproduct" class="btn btn-outline-danger px-4 py-2 fw-semibold">
+                Add a product
+            </a>
+        }
+
+    </div>
+
+</div>

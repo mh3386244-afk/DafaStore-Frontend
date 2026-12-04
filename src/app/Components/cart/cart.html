@@ -1,0 +1,111 @@
+<div class="container py-4 cart-container">
+
+  <h2 class="fw-bold mb-4">My Cart</h2>
+
+  @if (cart.items().length === 0) {
+
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">Your cart is empty.</p>
+      <a routerLink="/Products" class="btn btn-dark">Browse Products</a>
+    </div>
+
+  } @else {
+
+    @for (item of cart.items(); track item.cartItemId) {
+
+      <div class="cart-item border-bottom py-3">
+
+        <img
+          [src]="item.image_url"
+          [alt]="item.name"
+          class="cart-img"
+        >
+
+        <div class="cart-info">
+
+          <h6 class="mb-1 text-truncate">
+            {{ item.name }}
+          </h6>
+
+          <small class="text-danger fw-bold d-block mb-1">
+            Size: {{ item.selectedSize }}
+          </small>
+
+          <small class="selected-cart-color d-block mb-1">
+            Color: {{ item.selectedColor || 'Not selected' }}
+          </small>
+
+          <small class="text-muted">
+            {{ item.price }} EGP
+          </small>
+
+        </div>
+
+        <div class="cart-controls d-flex align-items-center gap-2">
+
+          <button
+            class="btn btn-sm btn-outline-dark"
+            type="button"
+            (click)="cart.decrease(item.cartItemId)">
+            −
+          </button>
+
+          <span class="fw-bold px-2">
+            {{ item.quantity }}
+          </span>
+
+          <button
+            class="btn btn-sm btn-outline-dark"
+            type="button"
+            (click)="cart.increase(item.cartItemId)">
+            +
+          </button>
+
+        </div>
+
+        <div class="fw-bold item-total">
+          {{ item.price * item.quantity }} EGP
+        </div>
+
+        <button
+          class="btn btn-sm btn-outline-danger"
+          type="button"
+          (click)="cart.remove(item.cartItemId)">
+          Remove
+        </button>
+
+      </div>
+
+    }
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mt-4">
+
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        (click)="cart.clear()">
+        Clear Cart
+      </button>
+
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+
+        <h4 class="mb-0">
+          Total:
+          <span class="text-danger">
+            {{ cart.total() }} EGP
+          </span>
+        </h4>
+
+        <a
+          routerLink="/Order"
+          class="btn btn-warning fw-semibold px-4 py-2">
+          Proceed to Checkout
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

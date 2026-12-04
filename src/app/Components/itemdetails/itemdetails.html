@@ -1,0 +1,152 @@
+<div class="container py-4">
+
+  <a routerLink="/Products" class="btn btn-outline-dark mb-3">
+    ← Back to Products
+  </a>
+
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-3">Loading product details...</p>
+    </div>
+  }
+
+  @else if (error()) {
+    <div class="alert alert-danger">
+      Failed to load product details.
+    </div>
+  }
+
+  @else if (product(); as p) {
+
+    <div class="row g-4 align-items-center">
+
+      <!-- Product Image -->
+
+      <div class="col-md-6">
+        <div class="details-image-container">
+          <img
+            [src]="p.image_url"
+            [alt]="p.name"
+            class="details-image"
+          >
+        </div>
+      </div>
+
+      <!-- Product Information -->
+
+      <div class="col-md-6 product-details">
+
+        <h2 class="fw-bold mb-2">
+          {{ p.name }}
+        </h2>
+
+        <h3 class="text-danger fw-bold mb-3">
+          {{ p.price }} EGP
+        </h3>
+
+        <p class="product-description">
+          {{ p.description }}
+        </p>
+
+        <p class="text-muted mb-3">
+          Available Quantity: {{ p.stock_quantity }}
+        </p>
+
+        <!-- Size Selection -->
+
+        <div class="mb-3">
+
+          <h6 class="fw-bold mb-2">
+            Select Size:
+          </h6>
+
+          <div class="d-flex gap-2 flex-wrap">
+
+            @for (size of p.sizes; track size) {
+
+              <button
+                type="button"
+                class="size-option"
+                [class.selected]="selectedSize() === size"
+                (click)="selectSize(size)"
+              >
+                {{ size }}
+              </button>
+
+            }
+
+          </div>
+
+          @if (sizeError()) {
+            <p class="size-error">
+              Please select a size.
+            </p>
+          }
+
+        </div>
+
+        <!-- Color Selection -->
+
+        <div class="mb-3">
+
+          <h6 class="fw-bold mb-2">
+            Select Color:
+          </h6>
+
+          <div class="d-flex gap-2 flex-wrap">
+
+            @for (color of p.colors; track color) {
+
+              <button
+                type="button"
+                class="color-option"
+                [class.selected]="selectedColor() === color"
+                (click)="selectColor(color)"
+              >
+                {{ color }}
+              </button>
+
+            }
+
+          </div>
+
+          @if (selectedColor()) {
+            <p class="selected-color-name mt-2">
+              Selected Color: {{ selectedColor() }}
+            </p>
+          }
+
+          @if (colorError()) {
+            <p class="size-error">
+              Please select a color.
+            </p>
+          }
+
+        </div>
+
+        <!-- Add To Cart -->
+
+        <button
+          class="btn fw-bold"
+          [class.btn-danger]="!added()"
+          [class.btn-success]="added()"
+          type="button"
+          (click)="addToCart()"
+        >
+
+          @if (added()) {
+            Added Successfully ✓
+          } @else {
+            Add To Cart
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
