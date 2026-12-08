@@ -1,331 +1,434 @@
-<div class="container-fluid bg-light py-5">
 
-    <div class="container">
+<div class="checkout-page">
 
-        <h1 class="text-dark fw-bold mb-2">
-            Checkout
-        </h1>
+  <div class="container py-5">
 
-        <p class="text-secondary mb-4">
-            Complete your information to place your order.
-        </p>
+    <div class="checkout-heading mb-4">
 
-        @if (!submitted) {
+      <h1>Checkout</h1>
 
-            <div class="row g-4">
-
-                <!-- Customer Information -->
-                <div class="col-lg-7">
-
-                    <div class="card bg-white p-4 shadow-sm border-0">
-
-                        <h4 class="fw-bold mb-4">
-                            Customer Information
-                        </h4>
-
-                        <form #orderform="ngForm" (ngSubmit)="Onsubmit(orderform)">
-
-                            <!-- Customer Name -->
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    Full Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    placeholder="Enter your full name"
-                                    class="form-control rounded p-3"
-                                    required
-                                    minlength="3"
-                                    maxlength="150"
-                                    [(ngModel)]="Model.customer_name"
-                                    name="customer_name"
-                                    #customer_name="ngModel"
-                                >
-
-                                @if (customer_name.invalid && customer_name.touched) {
-                                    <div class="alert alert-danger my-2">
-                                        Please enter your full name (at least 3 characters).
-                                    </div>
-                                }
-
-                            </div>
-
-                            <!-- Customer Phone -->
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    Phone Number
-                                </label>
-
-                                <input
-                                    type="tel"
-                                    placeholder="Enter your 11-digit phone number"
-                                    class="form-control rounded p-3"
-                                    required
-                                    pattern="[0-9]{11}"
-                                    maxlength="11"
-                                    [(ngModel)]="Model.customer_phone"
-                                    name="customer_phone"
-                                    #customer_phone="ngModel"
-                                >
-
-                                @if (customer_phone.invalid && customer_phone.touched) {
-                                    <div class="alert alert-danger my-2">
-                                        Phone number must be exactly 11 digits.
-                                    </div>
-                                }
-
-                            </div>
-
-                            <!-- Street -->
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    Street Address
-                                </label>
-
-                                <input
-                                    type="text"
-                                    placeholder="Enter your street address"
-                                    class="form-control rounded p-3"
-                                    required
-                                    [(ngModel)]="Model.shipping_street"
-                                    name="shipping_street"
-                                    #shipping_street="ngModel"
-                                >
-
-                                @if (shipping_street.invalid && shipping_street.touched) {
-                                    <div class="alert alert-danger my-2">
-                                        Street address is required.
-                                    </div>
-                                }
-
-                            </div>
-
-                            <!-- City -->
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    City
-                                </label>
-
-                                <input
-                                    type="text"
-                                    placeholder="Enter your city"
-                                    class="form-control rounded p-3"
-                                    required
-                                    [(ngModel)]="Model.shipping_city"
-                                    name="shipping_city"
-                                    #shipping_city="ngModel"
-                                >
-
-                                @if (shipping_city.invalid && shipping_city.touched) {
-                                    <div class="alert alert-danger my-2">
-                                        City is required.
-                                    </div>
-                                }
-
-                            </div>
-
-                            <!-- Country -->
-                            <div class="mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    Country
-                                </label>
-
-                                <input
-                                    type="text"
-                                    placeholder="Enter your country"
-                                    class="form-control rounded p-3"
-                                    required
-                                    [(ngModel)]="Model.shipping_country"
-                                    name="shipping_country"
-                                    #shipping_country="ngModel"
-                                >
-
-                                @if (shipping_country.invalid && shipping_country.touched) {
-                                    <div class="alert alert-danger my-2">
-                                        Country is required.
-                                    </div>
-                                }
-
-                            </div>
-
-                            <button
-                                type="submit"
-                                class="btn btn-warning fw-semibold w-100 py-3 mt-2"
-                                [disabled]="orderform.invalid || cart.items().length === 0">
-
-                                Place Order
-
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </div>
-
-                <!-- Order Summary -->
-                <div class="col-lg-5">
-
-                    <div class="card bg-white p-4 shadow-sm border-0">
-
-                        <h4 class="fw-bold mb-4">
-                            Order Summary
-                        </h4>
-
-                        @if (cart.items().length > 0) {
-
-                            @for (item of cart.items(); track item.cartItemId) {
-
-                                <div class="d-flex gap-3 mb-4 border-bottom pb-3">
-
-                                    <img
-                                        [src]="item.image_url"
-                                        [alt]="item.name"
-                                        style="width: 85px; height: 95px; object-fit: contain;"
-                                    >
-
-                                    <div class="flex-grow-1">
-
-                                        <h6 class="fw-bold">
-                                            {{ item.name }}
-                                        </h6>
-
-                                        <p class="text-secondary mb-1">
-                                            Size: {{ item.selectedSize }}
-                                        </p>
-
-                                        <p class="text-secondary mb-1">
-                                            Quantity: {{ item.quantity }}
-                                        </p>
-
-                                        <p class="fw-semibold mb-0">
-                                            {{ item.price * item.quantity }} EGP
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            }
-
-                            <div class="d-flex justify-content-between fw-bold fs-5 mt-2">
-
-                                <span>Total</span>
-
-                                <span>{{ cart.total() }} EGP</span>
-
-                            </div>
-
-                        } @else {
-
-                            <p class="text-secondary text-center">
-                                Your cart is empty.
-                            </p>
-
-                        }
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        } @else {
-
-            <!-- Temporary Order Confirmation -->
-
-            <div class="row justify-content-center">
-
-                <div class="col-lg-8">
-
-                    <div class="card bg-white p-4 shadow-sm border-0">
-
-                        <div class="text-center mb-4">
-
-                            <h2 class="text-success fw-bold">
-                                Order Placed Successfully!
-                            </h2>
-
-                            <p class="text-secondary">
-                                Thank you for shopping with DafaStore.
-                            </p>
-
-                        </div>
-
-                        <hr>
-
-                        <h4 class="fw-bold mb-3">
-                            Customer Information
-                        </h4>
-
-                        <p>
-                            <strong>Name:</strong> {{ Model.customer_name }}
-                        </p>
-
-                        <p>
-                            <strong>Phone:</strong> {{ Model.customer_phone }}
-                        </p>
-
-                        <p>
-                            <strong>Address:</strong>
-                            {{ Model.shipping_street }},
-                            {{ Model.shipping_city }},
-                            {{ Model.shipping_country }}
-                        </p>
-
-                        <hr>
-
-                        <h4 class="fw-bold mb-3">
-                            Order Details
-                        </h4>
-
-                        @for (item of cart.items(); track item.cartItemId) {
-
-                            <div class="d-flex justify-content-between border-bottom py-3">
-
-                                <div>
-
-                                    <h6 class="fw-bold">
-                                        {{ item.name }}
-                                    </h6>
-
-                                    <p class="text-secondary mb-0">
-                                        Size: {{ item.selectedSize }}
-                                        | Quantity: {{ item.quantity }}
-                                    </p>
-
-                                </div>
-
-                                <strong>
-                                    {{ item.price * item.quantity }} EGP
-                                </strong>
-
-                            </div>
-
-                        }
-
-                        <div class="d-flex justify-content-between fw-bold fs-4 mt-4">
-
-                            <span>Total</span>
-
-                            <span>{{ cart.total() }} EGP</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        }
+      <p>
+        Complete your information to place your order.
+      </p>
 
     </div>
+
+    @if (!submitted) {
+
+      <div class="row g-4">
+
+        <!-- Customer Information -->
+        <div class="col-lg-7">
+
+          <div class="checkout-card">
+
+            <h4 class="section-title">
+              Customer Information
+            </h4>
+
+            <form
+              #orderform="ngForm"
+              (ngSubmit)="Onsubmit(orderform)">
+
+              <!-- Full Name -->
+              <div class="mb-3">
+
+                <label class="form-label">
+                  Full Name
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  class="form-control checkout-input"
+                  required
+                  minlength="3"
+                  maxlength="150"
+                  [(ngModel)]="Model.customer_name"
+                  name="customer_name"
+                  #customer_name="ngModel">
+
+                @if (customer_name.invalid && customer_name.touched) {
+
+                  <div class="validation-message">
+                    Please enter your full name (at least 3 characters).
+                  </div>
+
+                }
+
+              </div>
+
+              <!-- Phone -->
+              <div class="mb-3">
+
+                <label class="form-label">
+                  Phone Number
+                </label>
+
+                <input
+                  type="tel"
+                  placeholder="Enter your 11-digit phone number"
+                  class="form-control checkout-input"
+                  required
+                  pattern="[0-9]{11}"
+                  maxlength="11"
+                  [(ngModel)]="Model.customer_phone"
+                  name="customer_phone"
+                  #customer_phone="ngModel">
+
+                @if (customer_phone.invalid && customer_phone.touched) {
+
+                  <div class="validation-message">
+                    Phone number must be exactly 11 digits.
+                  </div>
+
+                }
+
+              </div>
+
+              <!-- Street -->
+              <div class="mb-3">
+
+                <label class="form-label">
+                  Street Address
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter your street address"
+                  class="form-control checkout-input"
+                  required
+                  [(ngModel)]="Model.shipping_street"
+                  name="shipping_street"
+                  #shipping_street="ngModel">
+
+                @if (shipping_street.invalid && shipping_street.touched) {
+
+                  <div class="validation-message">
+                    Street address is required.
+                  </div>
+
+                }
+
+              </div>
+
+              <!-- City -->
+              <div class="mb-3">
+
+                <label class="form-label">
+                  City
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter your city"
+                  class="form-control checkout-input"
+                  required
+                  [(ngModel)]="Model.shipping_city"
+                  name="shipping_city"
+                  #shipping_city="ngModel">
+
+                @if (shipping_city.invalid && shipping_city.touched) {
+
+                  <div class="validation-message">
+                    City is required.
+                  </div>
+
+                }
+
+              </div>
+
+              <!-- Country -->
+              <div class="mb-3">
+
+                <label class="form-label">
+                  Country
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter your country"
+                  class="form-control checkout-input"
+                  required
+                  [(ngModel)]="Model.shipping_country"
+                  name="shipping_country"
+                  #shipping_country="ngModel">
+
+                @if (shipping_country.invalid && shipping_country.touched) {
+
+                  <div class="validation-message">
+                    Country is required.
+                  </div>
+
+                }
+
+              </div>
+
+              <!-- Backend Error -->
+              @if (errorMessage) {
+
+                <div class="alert alert-danger mt-3">
+                  {{ errorMessage }}
+                </div>
+
+              }
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="btn place-order-btn w-100 py-3 mt-3"
+                [disabled]="
+                  orderform.invalid ||
+                  cart.items().length === 0 ||
+                  isLoading
+                ">
+
+                {{ isLoading ? 'Processing Order...' : 'Place Order' }}
+
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+
+          <div class="checkout-card">
+
+            <h4 class="section-title">
+              Order Summary
+            </h4>
+
+            @if (cart.items().length > 0) {
+
+              @for (item of cart.items(); track item.cartItemId) {
+
+                <div class="summary-item">
+
+                  <img
+                    [src]="item.image_url"
+                    [alt]="item.name"
+                    class="summary-image">
+
+                  <div class="summary-info">
+
+                    <h6>{{ item.name }}</h6>
+
+                    <p>
+                      Size: {{ item.selectedSize }}
+                    </p>
+
+                    <p>
+                      Color: {{ item.selectedColor }}
+                    </p>
+
+                    <p>
+                      Quantity: {{ item.quantity }}
+                    </p>
+
+                    <strong>
+                      {{ item.price * item.quantity }} EGP
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              }
+
+              <div class="summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                  {{ cart.total() }} EGP
+                </strong>
+
+              </div>
+
+            } @else {
+
+              <p class="empty-cart">
+                Your cart is empty.
+              </p>
+
+              <a routerLink="/Products" class="btn continue-btn">
+                Browse Products
+              </a>
+
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+    } @else {
+
+      <!-- Order Confirmation -->
+      @if (orderConfirmation) {
+
+        <div class="row justify-content-center">
+
+          <div class="col-lg-9">
+
+            <div class="success-card">
+
+              <!-- Success Header -->
+              <div class="success-header text-center">
+
+                <div class="success-icon">
+                  ✓
+                </div>
+
+                <h2>
+                  Order Placed Successfully!
+                </h2>
+
+                <p>
+                  Thank you for shopping with DafaStore.
+                </p>
+
+              </div>
+
+              <hr>
+
+              <!-- Order Information -->
+              <div class="order-meta">
+
+                <div>
+
+                  <span>Order ID</span>
+
+                  <strong>
+                    #{{ orderConfirmation.id }}
+                  </strong>
+
+                </div>
+
+                <div>
+
+                  <span>Order Date</span>
+
+                  <strong>
+                    {{ orderConfirmation.order_date | date:'medium' }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+              <hr>
+
+              <!-- Customer Information -->
+              <h4 class="section-title">
+                Customer Information
+              </h4>
+
+              <div class="customer-details">
+
+                <p>
+                  <strong>Name:</strong>
+                  {{ orderConfirmation.customer_name }}
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>
+                  {{ orderConfirmation.customer_phone }}
+                </p>
+
+                <p>
+                  <strong>Address:</strong>
+                  {{ orderConfirmation.shipping_street }},
+                  {{ orderConfirmation.shipping_city }},
+                  {{ orderConfirmation.shipping_country }}
+                </p>
+
+              </div>
+
+              <hr>
+
+              <!-- Order Details -->
+              <h4 class="section-title">
+                Order Details
+              </h4>
+
+              @for (
+                item of orderConfirmation.items;
+                track item.id
+              ) {
+
+                <div class="confirmation-item">
+
+                  <div class="confirmation-info">
+
+                    <h6>
+                      {{ item.product_name }}
+                    </h6>
+
+                    <p>
+                      Size: {{ item.size }}
+                    </p>
+
+                    <p>
+                      Color: {{ item.color }}
+                    </p>
+
+                    <p>
+                      Quantity: {{ item.quantity }}
+                    </p>
+
+                    <small>
+                      Unit Price: {{ item.unit_price }} EGP
+                    </small>
+
+                  </div>
+
+                  <strong class="item-price">
+                    {{ item.subtotal }} EGP
+                  </strong>
+
+                </div>
+
+              }
+
+              <!-- Total -->
+              <div class="confirmation-total">
+
+                <span>Total</span>
+
+                <strong>
+                  {{ orderConfirmation.total_amount }} EGP
+                </strong>
+
+              </div>
+
+              <div class="text-center mt-4">
+
+                <a
+                  routerLink="/Products"
+                  class="btn continue-btn">
+
+                  Continue Shopping
+
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
 
 </div>

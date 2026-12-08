@@ -1,0 +1,342 @@
+/* =========================
+   Checkout Page
+========================= */
+
+.checkout-page {
+  min-height: 75vh;
+  background-color: #f4f1ef;
+}
+
+.checkout-heading h1 {
+  color: #222;
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.checkout-heading p {
+  color: #777;
+  font-size: 16px;
+}
+
+
+/* =========================
+   Cards
+========================= */
+
+.checkout-card {
+  background: #fff;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  height: 100%;
+}
+
+.section-title {
+  color: #222;
+  font-weight: 750;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.checkout-card .form-label {
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.checkout-input {
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.checkout-input:focus {
+  border-color: #c62828;
+  box-shadow: 0 0 0 0.2rem rgba(198, 40, 40, 0.12);
+}
+
+.checkout-input::placeholder {
+  color: #999;
+}
+
+.validation-message {
+  background: #fce4e4;
+  color: #a51d1d;
+  padding: 11px 13px;
+  border-radius: 7px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+
+.place-order-btn,
+.continue-btn {
+  background-color: #c62828;
+  border: 1px solid #c62828;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.place-order-btn:hover,
+.continue-btn:hover {
+  background-color: #991b1b;
+  border-color: #991b1b;
+  color: #fff;
+}
+
+.place-order-btn:disabled {
+  background-color: #c98282;
+  border-color: #c98282;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   Order Summary
+========================= */
+
+.summary-item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.summary-image {
+  width: 90px;
+  height: 105px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.summary-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-info h6 {
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.summary-info p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.summary-info strong {
+  display: block;
+  color: #c62828;
+  margin-top: 8px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 750;
+  padding-top: 10px;
+}
+
+.summary-total strong {
+  color: #c62828;
+}
+
+.empty-cart {
+  color: #777;
+  text-align: center;
+  padding: 20px 0;
+}
+
+
+/* =========================
+   Success Card
+========================= */
+
+.success-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 13px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  color: #222;
+}
+
+.success-header h2 {
+  color: #c62828;
+  font-weight: 800;
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+.success-header p {
+  color: #777;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  background: #c62828;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin: auto;
+}
+
+
+/* =========================
+   Order Meta
+========================= */
+
+.order-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.order-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-meta span {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-meta strong {
+  color: #c62828;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   Customer Details
+========================= */
+
+.customer-details p {
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.customer-details strong {
+  color: #222;
+}
+
+
+/* =========================
+   Confirmation Items
+========================= */
+
+.confirmation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.confirmation-info h6 {
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.confirmation-info p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.confirmation-info small {
+  color: #888;
+}
+
+.item-price {
+  color: #c62828;
+  white-space: nowrap;
+}
+
+
+/* =========================
+   Confirmation Total
+========================= */
+
+.confirmation-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.confirmation-total strong {
+  color: #c62828;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 767px) {
+
+  .checkout-heading h1 {
+    font-size: 32px;
+  }
+
+  .checkout-card {
+    padding: 20px;
+  }
+
+  .success-card {
+    padding: 22px 17px;
+  }
+
+  .order-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-item {
+    align-items: flex-start;
+  }
+
+  .confirmation-total {
+    font-size: 19px;
+  }
+
+  .summary-image {
+    width: 70px;
+    height: 85px;
+  }
+
+}

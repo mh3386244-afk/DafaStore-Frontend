@@ -1,9 +1,15 @@
 .home {
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 0 7% !important;
+  box-sizing: border-box;
 
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.52) 50%,
+      rgba(0, 0, 0, 0.25) 100%
+    ),
     url("/hoodie-background.png");
 
   background-size: cover;
@@ -12,9 +18,25 @@
 
   min-height: 100vh;
 }
+
 .hero-eyebrow {
   color: #FF4D4D;
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .home {
+    padding: 0 25px !important;
+    background-position: center;
+  }
+
+  .home h1 {
+    font-size: 2.5rem;
+  }
+
+  .home p {
+    font-size: 1rem !important;
+  }
 }

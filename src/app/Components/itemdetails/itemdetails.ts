@@ -90,12 +90,18 @@ export class Itemdetails implements OnInit {
 
     const id = this.route.snapshot.paramMap.get('id');
 
+    if (!id) {
+      this.error.set(true);
+      this.loading.set(false);
+      return;
+    }
+
     this.http.get<any>(
-      `https://ecommerce.routemisr.com/api/v1/products/${id}`
+      `http://127.0.0.1:8000/api/products/${id}/`
     ).subscribe({
 
       next: (res) => {
-        this.product.set(res.data);
+        this.product.set(res);
         this.loading.set(false);
       },
 

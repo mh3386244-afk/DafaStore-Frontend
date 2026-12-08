@@ -1,4 +1,6 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { forkJoin } from 'rxjs';
 
 export interface CartItem {
   id: string;
@@ -11,143 +13,192 @@ export interface CartItem {
   selectedColor: string;
 }
 
-@Injectable({ providedIn: 'root' })
+interface BackendCartItem {
+  id: number;
+  product: number;
+  product_name: string;
+  product_price: string;
+  product_image_url: string;
+  quantity: number;
+  size: string;
+  color: string;
+  subtotal: string;
+}
+
+interface BackendCart {
+  id: number;
+  items: BackendCartItem[];
+  total_price: string;
+  created_at: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
 export class CartService {
 
-  items = signal<CartItem[]>(this.load());
+  private http = inject(HttpClient);
+
+  private apiUrl = 'http://127.0.0.1:8000/api/cart/';
+  private backendUrl = 'http://127.0.0.1:8000';
+
+  items = signal<CartItem[]>([]);
 
   count = computed(() =>
-    this.items().reduce((sum, i) => sum + i.quantity, 0)
+    this.items().reduce((sum, item) => sum + item.quantity, 0)
   );
 
   total = computed(() =>
-    this.items().reduce((sum, i) => sum + i.price * i.quantity, 0)
+    this.items().reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    )
   );
+
+
+  private getImageUrl(imageUrl: string): string {
+
+    if (!imageUrl) return '';
+
+   
+    if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+      return imageUrl;
+    }
+
+    if (imageUrl.startsWith('/')) {
+      return `${this.backendUrl}${imageUrl}`;
+    }
+
+    return `${this.backendUrl}/${imageUrl}`;
+  }
+
+ 
+  private mapItem(item: BackendCartItem): CartItem {
+    return {
+      id: String(item.product),
+      cartItemId: String(item.id),
+      name: item.product_name,
+      price: Number(item.product_price),
+      image_url: this.getImageUrl(item.product_image_url),
+      quantity: item.quantity,
+      selectedSize: item.size,
+      selectedColor: item.color
+    };
+  }
+
+  // Get Cart
+  getCart() {
+    this.http.get<BackendCart>(this.apiUrl).subscribe({
+      next: (response) => {
+        this.items.set(response.items.map(item => this.mapItem(item)));
+      },
+      error: (error) => {
+        console.error('Failed to load cart:', error);
+      }
+    });
+  }
 
   // Add Product
   add(product: any) {
 
-    const list = [...this.items()];
+    const body = {
+      product: Number(product.id),
+      quantity: 1,
+      size: product.selectedSize,
+      color: product.selectedColor
+    };
 
-    const size = product.selectedSize;
-    const color = product.selectedColor;
-
-    const productId = String(product.id);
-
-    const cartItemId = `${productId}_${size}_${color}`;
-
-    const existing = list.find(
-      i => i.cartItemId === cartItemId
-    );
-
-    if (existing) {
-
-      existing.quantity++;
-
-    } else {
-
-      list.push({
-        id: productId,
-        cartItemId,
-        name: product.name,
-        price: product.price,
-        image_url: product.image_url,
-        quantity: 1,
-        selectedSize: size,
-        selectedColor: color
-      });
-
-    }
-
-    this.items.set(list);
-    this.save();
+    this.http.post(this.apiUrl + 'add/', body).subscribe({
+      next: () => {
+        this.getCart();
+      },
+      error: (error) => {
+        console.error('Failed to add product:', error);
+      }
+    });
   }
 
   // Increase Quantity
   increase(cartItemId: string) {
 
-    this.items.set(
-      this.items().map(i =>
-        i.cartItemId === cartItemId
-          ? { ...i, quantity: i.quantity + 1 }
-          : i
-      )
+    const item = this.items().find(
+      i => i.cartItemId === cartItemId
     );
 
-    this.save();
+    if (!item) return;
+
+    this.updateQuantity(cartItemId, item.quantity + 1);
   }
 
   // Decrease Quantity
   decrease(cartItemId: string) {
 
-    this.items.set(
-      this.items()
-        .map(i =>
-          i.cartItemId === cartItemId
-            ? { ...i, quantity: i.quantity - 1 }
-            : i
-        )
-        .filter(i => i.quantity > 0)
+    const item = this.items().find(
+      i => i.cartItemId === cartItemId
     );
 
-    this.save();
+    if (!item) return;
+
+    if (item.quantity <= 1) {
+      this.remove(cartItemId);
+      return;
+    }
+
+    this.updateQuantity(cartItemId, item.quantity - 1);
+  }
+
+  // Update Quantity
+  private updateQuantity(cartItemId: string, quantity: number) {
+
+    this.http.patch(
+      `${this.apiUrl}items/${cartItemId}/`,
+      { quantity }
+    ).subscribe({
+      next: () => {
+        this.getCart();
+      },
+      error: (error) => {
+        console.error('Failed to update quantity:', error);
+      }
+    });
   }
 
   // Remove Product
   remove(cartItemId: string) {
 
-    this.items.set(
-      this.items().filter(i => i.cartItemId !== cartItemId)
-    );
-
-    this.save();
+    this.http.delete(
+      `${this.apiUrl}items/${cartItemId}/remove/`
+    ).subscribe({
+      next: () => {
+        this.getCart();
+      },
+      error: (error) => {
+        console.error('Failed to remove item:', error);
+      }
+    });
   }
 
   // Clear Cart
   clear() {
-    this.items.set([]);
-    this.save();
-  }
 
-  // Save Cart
-  private save() {
-    localStorage.setItem('cart', JSON.stringify(this.items()));
-  }
+    const currentItems = this.items();
 
-  // Load Cart
-  private load(): CartItem[] {
+    if (currentItems.length === 0) return;
 
-    try {
+    const requests = currentItems.map(item =>
+      this.http.delete(
+        `${this.apiUrl}items/${item.cartItemId}/remove/`
+      )
+    );
 
-      const saved = JSON.parse(
-        localStorage.getItem('cart') || '[]'
-      );
-
-      return saved.map((item: any) => ({
-
-        id: String(item.id),
-
-        cartItemId: item.cartItemId ||
-          `${item.id}_${item.selectedSize || ''}_${item.selectedColor || ''}`,
-
-        name: item.name || item.title || '',
-
-        price: item.price,
-
-        image_url: item.image_url || item.imageCover || '',
-
-        quantity: item.quantity || 1,
-
-        selectedSize: item.selectedSize || '',
-
-        selectedColor: item.selectedColor || ''
-
-      }));
-
-    } catch {
-
-      return [];
-
-    }
+    forkJoin(requests).subscribe({
+      next: () => {
+        this.items.set([]);
+      },
+      error: (error) => {
+        console.error('Failed to clear cart:', error);
+        this.getCart();
+      }
+    });
   }
 }

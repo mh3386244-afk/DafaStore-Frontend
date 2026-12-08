@@ -1,0 +1,95 @@
+.register-page {
+    min-height: 100vh;
+    background-color: #f4f1ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 15px;
+}
+
+.register-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
+
+.register-heading {
+    color: #222;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.register-subtitle {
+    color: #777;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.register-card {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.register-card .form-label {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.register-input {
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.register-input:focus {
+    border-color: #c62828;
+    box-shadow: 0 0 0 0.2rem rgba(198, 40, 40, 0.12);
+}
+
+.register-btn {
+    background-color: #c62828;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.register-btn:hover:not(:disabled) {
+    background-color: #991b1b;
+    color: #fff;
+}
+
+.register-btn:disabled {
+    background-color: #c98282;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+.login-link {
+    color: #c62828;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    color: #991b1b;
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-heading {
+        font-size: 27px;
+    }
+}

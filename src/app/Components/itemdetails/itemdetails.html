@@ -22,7 +22,6 @@
     <div class="row g-4 align-items-center">
 
       <!-- Product Image -->
-
       <div class="col-md-6">
         <div class="details-image-container">
           <img
@@ -34,7 +33,6 @@
       </div>
 
       <!-- Product Information -->
-
       <div class="col-md-6 product-details">
 
         <h2 class="fw-bold mb-2">
@@ -54,7 +52,6 @@
         </p>
 
         <!-- Size Selection -->
-
         <div class="mb-3">
 
           <h6 class="fw-bold mb-2">
@@ -64,7 +61,6 @@
           <div class="d-flex gap-2 flex-wrap">
 
             @for (size of p.sizes; track size) {
-
               <button
                 type="button"
                 class="size-option"
@@ -73,7 +69,6 @@
               >
                 {{ size }}
               </button>
-
             }
 
           </div>
@@ -87,7 +82,6 @@
         </div>
 
         <!-- Color Selection -->
-
         <div class="mb-3">
 
           <h6 class="fw-bold mb-2">
@@ -96,17 +90,17 @@
 
           <div class="d-flex gap-2 flex-wrap">
 
-            @for (color of p.colors; track color) {
-
+            @for (color of p.colors; track color.name) {
               <button
                 type="button"
                 class="color-option"
-                [class.selected]="selectedColor() === color"
-                (click)="selectColor(color)"
+                [class.selected]="selectedColor() === color.name"
+                [style.backgroundColor]="color.code"
+                [attr.aria-label]="color.name"
+                [title]="color.name"
+                (click)="selectColor(color.name)"
               >
-                {{ color }}
               </button>
-
             }
 
           </div>
@@ -126,7 +120,6 @@
         </div>
 
         <!-- Add To Cart -->
-
         <button
           class="btn fw-bold"
           [class.btn-danger]="!added()"
